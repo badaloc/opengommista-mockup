@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>OpenGommista — Mockup esteso</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f4; min-height: 100vh; color: #1c1917; }
+button { font-family: inherit; }
+
+/* HEADER */
+header.app-header { background: white; border-bottom: 1px solid #e7e5e4; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
+.logo { background: #fbbf24; color: #1c1917; font-weight: 800; padding: 6px 12px; border-radius: 6px; font-size: 18px; letter-spacing: -0.5px; }
+.tenant-label { color: #78716c; font-size: 13px; margin-left: 16px; }
+.user-chip { display: flex; align-items: center; gap: 8px; }
+.avatar { width: 32px; height: 32px; border-radius: 50%; background: #fbbf24; color: #1c1917; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; }
+
+/* LAYOUT */
+.layout { display: flex; min-height: calc(100vh - 57px); }
+
+/* SIDEBAR */
+nav.sidebar { width: 220px; background: white; border-right: 1px solid #e7e5e4; padding: 16px 0; position: sticky; top: 57px; height: calc(100vh - 57px); overflow-y: auto; flex-shrink: 0; }
+.nav-section-title { padding: 0 16px; margin-bottom: 8px; font-size: 11px; font-weight: 700; color: #a8a29e; text-transform: uppercase; letter-spacing: 0.5px; }
+.nav-section-title:not(:first-child) { margin-top: 20px; }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #44403c; font-size: 14px; text-decoration: none; cursor: pointer; user-select: none; }
+.nav-item:hover { background: #fafaf9; }
+.nav-item.active { color: #1c1917; background: #fef3c7; border-left: 3px solid #fbbf24; font-weight: 600; padding-left: 13px; }
+.nav-item .badge { background: #f5f5f4; color: #a8a29e; font-size: 10px; padding: 2px 6px; border-radius: 4px; margin-left: auto; }
+
+/* MAIN */
+main.app-main { flex: 1; padding: 24px 32px; overflow-x: hidden; }
+
+/* COMMON */
+.page-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+.page-header h1 { font-size: 24px; font-weight: 700; color: #1c1917; }
+.page-header p { color: #78716c; font-size: 14px; margin-top: 4px; }
+.actions-group { display: flex; gap: 8px; }
+.btn-primary { background: #1c1917; color: white; border: none; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.btn-primary:hover { background: #44403c; }
+.btn-ghost { background: white; border: 1px solid #e7e5e4; padding: 8px 14px; border-radius: 6px; font-size: 13px; cursor: pointer; color: #44403c; }
+.btn-ghost:hover { background: #fafaf9; }
+.btn-icon { background: white; border: 1px solid #e7e5e4; width: 32px; height: 32px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #44403c; }
+.btn-icon:hover { background: #fafaf9; }
+
+/* CARDS / PANELS */
+.panel { background: white; border: 1px solid #e7e5e4; border-radius: 8px; padding: 18px; }
+.panel-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.panel-header h2 { font-size: 15px; font-weight: 700; color: #1c1917; }
+
+/* TABLES */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th { text-align: left; font-size: 11px; color: #78716c; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid #e7e5e4; background: #fafaf9; }
+.data-table td { padding: 12px; font-size: 13px; color: #1c1917; border-bottom: 1px solid #f5f5f4; }
+.data-table tr { cursor: pointer; }
+.data-table tr:hover { background: #fafaf9; }
+.data-table tr:last-child td { border-bottom: none; }
+.row-meta { color: #78716c; font-size: 12px; }
+
+/* FILTERS */
+.filter-bar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
+.search-input { padding: 8px 12px; border: 1px solid #e7e5e4; border-radius: 6px; font-size: 13px; min-width: 280px; }
+.search-input:focus { outline: none; border-color: #fbbf24; }
+.filter-chip { padding: 6px 12px; border: 1px solid #e7e5e4; background: white; border-radius: 16px; font-size: 12px; color: #57534e; cursor: pointer; }
+.filter-chip:hover { background: #fafaf9; }
+.filter-chip.active { background: #fef3c7; border-color: #fbbf24; color: #92400e; font-weight: 600; }
+
+/* CHIPS */
+.chip { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+.chip-blue { background: #dbeafe; color: #1e40af; }
+.chip-green { background: #dcfce7; color: #166534; }
+.chip-yellow { background: #fef3c7; color: #92400e; }
+.chip-gray { background: #f5f5f4; color: #57534e; }
+.chip-purple { background: #ede9fe; color: #5b21b6; }
+
+/* TABS */
+.tab-bar { display: flex; border-bottom: 1px solid #e7e5e4; margin-bottom: 18px; gap: 0; }
+.tab { padding: 10px 16px; font-size: 13px; font-weight: 600; color: #78716c; cursor: pointer; border-bottom: 2px solid transparent; }
+.tab:hover { color: #1c1917; }
+.tab.active { color: #1c1917; border-bottom-color: #fbbf24; }
+
+/* DETAIL VIEWS */
+.detail-header { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.detail-back { color: #78716c; font-size: 13px; cursor: pointer; text-decoration: none; }
+.detail-back:hover { color: #1c1917; }
+.detail-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+.field-row { display: grid; grid-template-columns: 140px 1fr; gap: 10px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid #f5f5f4; }
+.field-row:last-child { border-bottom: none; }
+.field-label { font-size: 12px; color: #78716c; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
+.field-value { font-size: 14px; color: #1c1917; }
+.field-value.muted { color: #a8a29e; font-style: italic; }
+
+/* FORM ELEMENTS */
+.form-input { padding: 8px 12px; border: 1px solid #e7e5e4; border-radius: 6px; font-size: 13px; width: 100%; font-family: inherit; }
+.form-input:focus { outline: none; border-color: #fbbf24; }
+.form-label { display: block; font-size: 12px; color: #44403c; font-weight: 600; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.3px; }
+.form-row { margin-bottom: 14px; }
+
+/* KPI */
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+.kpi-card { background: white; border: 1px solid #e7e5e4; border-radius: 8px; padding: 14px; }
+.kpi-card.warning { background: #fef3c7; border-color: #fbbf24; }
+.kpi-label { font-size: 11px; color: #78716c; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+.kpi-card.warning .kpi-label { color: #92400e; }
+.kpi-value { font-size: 26px; font-weight: 700; color: #1c1917; margin-top: 4px; }
+.kpi-delta { font-size: 12px; margin-top: 2px; }
+.kpi-delta.positive { color: #16a34a; }
+.kpi-delta.negative { color: #dc2626; }
+.kpi-delta.neutral { color: #78716c; }
+.kpi-delta.warning-text { color: #92400e; }
+
+/* MODAL */
+.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+.modal-overlay.active { display: flex; }
+.modal { background: white; border-radius: 10px; padding: 24px; min-width: 420px; max-width: 560px; box-shadow: 0 20px 40px rgba(0,0,0,0.15); max-height: 90vh; overflow-y: auto; }
+.modal h2 { font-size: 18px; font-weight: 700; margin-bottom: 16px; color: #1c1917; }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; }
+
+/* TOAST */
+.toast { position: fixed; bottom: 20px; right: 20px; background: #1c1917; color: white; padding: 12px 18px; border-radius: 8px; font-size: 13px; z-index: 200; box-shadow: 0 4px 12px rgba(0,0,0,0.2); transform: translateY(80px); opacity: 0; transition: all 0.3s; max-width: 400px; }
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.error { background: #dc2626; }
+.toast.success { background: #16a34a; }
+
+/* PAGE HIDDEN BY DEFAULT */
+.page { display: none; }
+.page.active { display: block; }
+
+/* AGENDA SPECIFIC */
+.toolbar { background: white; border-bottom: 1px solid #e7e5e4; padding: 14px 0; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.week-display { font-size: 16px; font-weight: 700; color: #1c1917; min-width: 240px; text-align: center; }
+.op-filter { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+.op-chip { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 16px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid #e7e5e4; user-select: none; }
+.op-chip .op-dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid; }
+.op-chip .op-count { background: rgba(0,0,0,0.05); font-size: 10px; padding: 1px 6px; border-radius: 8px; font-weight: 700; }
+
+.calendar-grid { background: white; border: 1px solid #e7e5e4; border-radius: 8px; overflow: hidden; display: grid; grid-template-columns: 60px repeat(6, 1fr); }
+.cal-header { background: #fafaf9; padding: 10px 8px; font-size: 12px; font-weight: 700; color: #44403c; border-bottom: 1px solid #e7e5e4; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.day-name { font-size: 11px; color: #78716c; text-transform: uppercase; letter-spacing: 0.5px; }
+.day-number { font-size: 18px; color: #1c1917; font-weight: 700; }
+.cal-header.today .day-number { background: #fbbf24; color: #1c1917; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.day-load { font-size: 10px; color: #a8a29e; font-weight: 500; }
+.time-cell { background: #fafaf9; padding: 4px 6px; font-size: 11px; color: #78716c; text-align: right; border-right: 1px solid #e7e5e4; border-bottom: 1px solid #f5f5f4; height: 28px; line-height: 20px; }
+.time-cell.hour { font-weight: 700; color: #44403c; }
+.slot { height: 28px; border-bottom: 1px solid #f5f5f4; position: relative; cursor: pointer; }
+.slot.hour-end { border-bottom: 1px solid #e7e5e4; }
+.slot:hover { background: #fef3c7; }
+.slot.closed-day { background: #fafaf9; cursor: not-allowed; background-image: repeating-linear-gradient(45deg, transparent, transparent 8px, #f5f5f4 8px, #f5f5f4 12px); }
+.slot.highlight-available { background: #bbf7d0 !important; }
+.slot.drag-target-valid { background: #bbf7d0 !important; outline: 2px dashed #16a34a; outline-offset: -2px; }
+.slot.drag-target-invalid { background: #fecaca !important; outline: 2px dashed #dc2626; outline-offset: -2px; }
+.appuntamento { position: absolute; border-radius: 4px; padding: 3px 4px; font-size: 10px; line-height: 1.15; cursor: grab; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.06); border-left: 3px solid; background: white; z-index: 2; }
+.appuntamento:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 5; }
+.appuntamento.dragging { opacity: 0.4; cursor: grabbing; }
+.appuntamento.programmato { border-left-color: #3b82f6; }
+.appuntamento.aperto { border-left-color: #fbbf24; }
+.appuntamento.in-lavorazione { border-left-color: #16a34a; }
+.appuntamento.chiuso { border-left-color: #a8a29e; }
+.appuntamento[data-op="marco"] { background: #dbeafe; }
+.appuntamento[data-op="luca"] { background: #fce7f3; }
+.appuntamento[data-op="andrea"] { background: #fed7aa; }
+.appuntamento[data-op="paolo"] { background: #ddd6fe; }
+.appuntamento.chiuso { background: #f3f4f6 !important; }
+.app-head { display: flex; align-items: center; gap: 4px; font-weight: 700; color: #1c1917; }
+.app-op-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 14px; height: 14px; padding: 0 3px; border-radius: 3px; font-size: 9px; font-weight: 800; color: white; flex-shrink: 0; }
+.app-op-badge.marco { background: #3b82f6; }
+.app-op-badge.luca { background: #ec4899; }
+.app-op-badge.andrea { background: #f97316; }
+.app-op-badge.paolo { background: #8b5cf6; }
+.app-targa { font-size: 10px; }
+.app-servizio { color: #57534e; font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+.appuntamento.chiuso .app-targa, .appuntamento.chiuso .app-servizio { color: #a8a29e; }
+
+/* MAGAZZINO */
+.giacenza-cell { display: flex; flex-direction: column; align-items: flex-end; }
+.giacenza-main { font-weight: 700; color: #1c1917; }
+.giacenza-detail { font-size: 11px; color: #78716c; }
+.qty-low { color: #dc2626 !important; }
+.qty-zero { color: #a8a29e !important; }
+
+/* CONFIG SETUP */
+.config-section { margin-bottom: 28px; }
+.config-section h3 { font-size: 16px; font-weight: 700; margin-bottom: 12px; color: #1c1917; }
+.config-list { display: flex; flex-direction: column; gap: 8px; }
+.config-item { background: white; border: 1px solid #e7e5e4; border-radius: 6px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; }
+.config-item-main { display: flex; flex-direction: column; gap: 2px; }
+.config-item-name { font-size: 14px; font-weight: 600; color: #1c1917; }
+.config-item-meta { font-size: 12px; color: #78716c; }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="app-header">
+  <div style="display: flex; align-items: center;">
+    <div class="logo">OpenGommista</div>
+    <span class="tenant-label">Angioletti · Bonate Sopra (BG)</span>
+  </div>
+  <div class="user-chip">
+    <div class="avatar">TA</div>
+    <span style="font-size: 14px; color: #44403c;">Tullio</span>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="nav-section-title">Operatività</div>
+    <a class="nav-item" data-route="dashboard"><span>🏠</span> Dashboard</a>
+    <a class="nav-item" data-route="agenda"><span>📅</span> Agenda</a>
+    <a class="nav-item" data-route="clienti"><span>👥</span> Clienti</a>
+    <a class="nav-item" data-route="veicoli"><span>🚗</span> Veicoli</a>
+    <a class="nav-item" data-route="articoli"><span>🛞</span> Articoli</a>
+    <a class="nav-item" data-route="magazzino"><span>📦</span> Magazzino</a>
+
+    <div class="nav-section-title">Configurazione</div>
+    <a class="nav-item" data-route="setup"><span>⚙️</span> Setup operativo</a>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="app-main" id="app-main">
+    <!-- Pages renderizzate da JS -->
+  </main>
+</div>
+
+<!-- MODAL: GENERIC -->
+<div class="modal-overlay" id="modal-generic">
+  <div class="modal" id="modal-generic-content">
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================================================
+// DATA — finta, condivisa in memoria tra le viste
+// ==================================================
+
+const MANSIONI = {
+  MONTAGGIO: 'Montaggio pneumatici',
+  CONVERGENZA: 'Convergenza',
+  MECCANICA: 'Meccanica generale',
+  DIAGNOSI: 'Diagnosi elettronica'
+};
+
+let operatori = [
+  { id: 'marco', nome: 'Marco', cognome: 'Bianchi', shiftStart: '08:00', shiftEnd: '17:30', mansioni: ['MONTAGGIO', 'CONVERGENZA'], offDays: [], color: '#3b82f6' },
+  { id: 'luca', nome: 'Luca', cognome: 'Verdi', shiftStart: '08:00', shiftEnd: '17:30', mansioni: ['MONTAGGIO'], offDays: [3], color: '#ec4899' },
+  { id: 'andrea', nome: 'Andrea', cognome: 'Rossi', shiftStart: '09:00', shiftEnd: '18:30', mansioni: ['MONTAGGIO', 'CONVERGENZA'], offDays: [], color: '#f97316' },
+  { id: 'paolo', nome: 'Paolo', cognome: 'Galli', shiftStart: '08:00', shiftEnd: '17:30', mansioni: ['MECCANICA', 'DIAGNOSI'], offDays: [], color: '#8b5cf6' }
+];
+
+let servizi = [
+  { id: 'cambio_stagionale', nome: 'Cambio gomme stagionale', durata: 60, mansione: 'MONTAGGIO', prezzo: 40 },
+  { id: 'foratura', nome: 'Riparazione foratura', durata: 30, mansione: 'MONTAGGIO', prezzo: 15 },
+  { id: 'convergenza', nome: 'Convergenza ruote', durata: 45, mansione: 'CONVERGENZA', prezzo: 60 },
+  { id: 'cambio_4_nuove', nome: 'Cambio 4 gomme nuove', durata: 90, mansione: 'MONTAGGIO', prezzo: 80 },
+  { id: 'tagliando', nome: 'Tagliando completo', durata: 120, mansione: 'MECCANICA', prezzo: 180 },
+  { id: 'diagnosi', nome: 'Diagnosi elettronica', durata: 45, mansione: 'DIAGNOSI', prezzo: 50 }
+];
+
+let clienti = [
+  { id: 1, tipo: 'persona', nome: 'Marco', cognome: 'Rossi', ragione: '', telefono: '348 1234567', email: 'marco.rossi@gmail.com', indirizzo: 'Via Roma 12, Bonate Sopra (BG)', cf: 'RSSMRC75H12A794Z', piva: '', ultimoIngresso: '2026-05-14' },
+  { id: 2, tipo: 'persona', nome: 'Laura', cognome: 'Bianchi', ragione: '', telefono: '345 7654321', email: 'l.bianchi@libero.it', indirizzo: 'Via Manzoni 8, Mapello (BG)', cf: 'BNCLRA82M55F205A', piva: '', ultimoIngresso: '2026-05-14' },
+  { id: 3, tipo: 'persona', nome: 'Anna', cognome: 'Verdi', ragione: '', telefono: '339 9988776', email: 'anna.verdi@hotmail.it', indirizzo: 'Via Garibaldi 4, Presezzo (BG)', cf: 'VRDNNA90L45F205P', piva: '', ultimoIngresso: '2026-05-14' },
+  { id: 4, tipo: 'persona', nome: 'Giuseppe', cognome: 'Neri', ragione: '', telefono: '347 1122334', email: '', indirizzo: 'Via Vittorio Veneto 22, Bonate Sotto (BG)', cf: 'NRIGPP68C20A794M', piva: '', ultimoIngresso: '2026-05-14' },
+  { id: 5, tipo: 'persona', nome: 'Luigi', cognome: 'Esposito', ragione: '', telefono: '340 5544332', email: 'lesposito@gmail.com', indirizzo: 'Via Dante 7, Madone (BG)', cf: 'SPSLGU71B14F205X', piva: '', ultimoIngresso: '2026-05-14' },
+  { id: 6, tipo: 'persona', nome: 'Andrea', cognome: 'Ferrari', ragione: '', telefono: '349 7788990', email: 'andrea.ferrari@yahoo.it', indirizzo: 'Via XXV Aprile 18, Filago (BG)', cf: 'FRRNDR80E25F205G', piva: '', ultimoIngresso: '2026-05-14' },
+  { id: 7, tipo: 'societa', nome: '', cognome: '', ragione: 'Logistica Brembo SRL', telefono: '035 901234', email: 'amministrazione@logisticabrembo.it', indirizzo: 'Via dell\'Industria 5, Bonate Sopra (BG)', cf: '', piva: '03456789012', ultimoIngresso: '2026-05-12' },
+  { id: 8, tipo: 'persona', nome: 'Sara', cognome: 'Romano', ragione: '', telefono: '331 2233445', email: '', indirizzo: 'Via San Francesco 14, Terno d\'Isola (BG)', cf: 'RMNSRA88P67F205F', piva: '', ultimoIngresso: '2026-05-14' },
+  { id: 99, tipo: 'corrispettivo', nome: 'Clienti', cognome: 'Corrispettivi', ragione: 'Clienti Corrispettivi', telefono: '', email: '', indirizzo: '', cf: '', piva: '', ultimoIngresso: '2026-05-14' }
+];
+
+// Veicoli — i 3 soggetti (proprietario, committente, utilizzatore) di default coincidono
+let veicoli = [
+  { id: 1, targa: 'EZ123XY', marca: 'Fiat', modello: 'Panda', anno: 2018, alimentazione: 'Benzina', km: 84500, proprietarioId: 1, committenteId: 1, utilizzatoreId: 1, ultimoIngresso: '2026-05-14' },
+  { id: 2, targa: 'FK456AB', marca: 'BMW', modello: 'X3', anno: 2021, alimentazione: 'Diesel', km: 32100, proprietarioId: 2, committenteId: 2, utilizzatoreId: 2, ultimoIngresso: '2026-05-14' },
+  { id: 3, targa: 'GL789CD', marca: 'Ford', modello: 'Focus', anno: 2017, alimentazione: 'Diesel', km: 112000, proprietarioId: 3, committenteId: 3, utilizzatoreId: 3, ultimoIngresso: '2026-05-14' },
+  { id: 4, targa: 'HN012EF', marca: 'Audi', modello: 'Q5', anno: 2020, alimentazione: 'Diesel', km: 67200, proprietarioId: 4, committenteId: 4, utilizzatoreId: 4, ultimoIngresso: '2026-05-14' },
+  { id: 5, targa: 'KR678IJ', marca: 'Mercedes', modello: 'Classe A', anno: 2019, alimentazione: 'Benzina', km: 56300, proprietarioId: 5, committenteId: 5, utilizzatoreId: 5, ultimoIngresso: '2026-05-14' },
+  { id: 6, targa: 'LS901KL', marca: 'Alfa Romeo', modello: 'Giulia', anno: 2022, alimentazione: 'Diesel', km: 28900, proprietarioId: 6, committenteId: 6, utilizzatoreId: 6, ultimoIngresso: '2026-05-14' },
+  { id: 7, targa: 'XY567ZW', marca: 'Iveco', modello: 'Daily 35', anno: 2019, alimentazione: 'Diesel', km: 234000, proprietarioId: 7, committenteId: 7, utilizzatoreId: 7, ultimoIngresso: '2026-05-12' },
+  { id: 8, targa: 'MT234MN', marca: 'Lancia', modello: 'Ypsilon', anno: 2020, alimentazione: 'Benzina', km: 41500, proprietarioId: 8, committenteId: 8, utilizzatoreId: 8, ultimoIngresso: '2026-05-14' }
+];
+
+// Articoli — solo pneumatici per ora (la categoria più ricca del dominio)
+let articoli = [
+  { id: 1, tipo: 'pneumatico', marca: 'Continental', modello: 'PremiumContact 6', misura: '205/55 R16', indiceCarico: 91, indiceVelocita: 'V', stagionalita: 'Estiva', ean: '4019238786125', prezzoListino: 145, prezzoUltimoAcquisto: 95, strategiaPricing: 'listino', markup: 30, giacenza: 12, impegnato: 4, ordinato: 0 },
+  { id: 2, tipo: 'pneumatico', marca: 'Continental', modello: 'WinterContact TS 870', misura: '205/55 R16', indiceCarico: 91, indiceVelocita: 'H', stagionalita: 'Invernale', ean: '4019238786200', prezzoListino: 130, prezzoUltimoAcquisto: 88, strategiaPricing: 'listino', markup: 30, giacenza: 8, impegnato: 0, ordinato: 4 },
+  { id: 3, tipo: 'pneumatico', marca: 'Michelin', modello: 'Primacy 4', misura: '225/45 R17', indiceCarico: 91, indiceVelocita: 'W', stagionalita: 'Estiva', ean: '3528705098765', prezzoListino: 165, prezzoUltimoAcquisto: 112, strategiaPricing: 'acquisto', markup: 35, giacenza: 16, impegnato: 4, ordinato: 0 },
+  { id: 4, tipo: 'pneumatico', marca: 'Michelin', modello: 'Alpin 6', misura: '225/45 R17', indiceCarico: 91, indiceVelocita: 'H', stagionalita: 'Invernale', ean: '3528705098901', prezzoListino: 155, prezzoUltimoAcquisto: 108, strategiaPricing: 'acquisto', markup: 35, giacenza: 0, impegnato: 0, ordinato: 8 },
+  { id: 5, tipo: 'pneumatico', marca: 'Pirelli', modello: 'Cinturato P7', misura: '195/65 R15', indiceCarico: 91, indiceVelocita: 'V', stagionalita: 'Estiva', ean: '8019227233456', prezzoListino: 110, prezzoUltimoAcquisto: 72, strategiaPricing: 'listino', markup: 28, giacenza: 24, impegnato: 4, ordinato: 0 },
+  { id: 6, tipo: 'pneumatico', marca: 'Pirelli', modello: 'Scorpion Verde', misura: '235/55 R19', indiceCarico: 105, indiceVelocita: 'V', stagionalita: '4 Stagioni', ean: '8019227245678', prezzoListino: 220, prezzoUltimoAcquisto: 156, strategiaPricing: 'acquisto', markup: 30, giacenza: 4, impegnato: 0, ordinato: 0 },
+  { id: 7, tipo: 'pneumatico', marca: 'Bridgestone', modello: 'Turanza T005', misura: '215/60 R16', indiceCarico: 95, indiceVelocita: 'V', stagionalita: 'Estiva', ean: '3286340925624', prezzoListino: 135, prezzoUltimoAcquisto: 91, strategiaPricing: 'listino', markup: 32, giacenza: 8, impegnato: 4, ordinato: 4 },
+  { id: 8, tipo: 'pneumatico', marca: 'Goodyear', modello: 'Vector 4Seasons', misura: '205/55 R16', indiceCarico: 91, indiceVelocita: 'V', stagionalita: '4 Stagioni', ean: '5452000496515', prezzoListino: 125, prezzoUltimoAcquisto: 78, strategiaPricing: 'listino', markup: 35, giacenza: 16, impegnato: 0, ordinato: 0 },
+  { id: 9, tipo: 'pneumatico', marca: 'Hankook', modello: 'Ventus Prime3', misura: '205/55 R16', indiceCarico: 91, indiceVelocita: 'V', stagionalita: 'Estiva', ean: '8808563419909', prezzoListino: 95, prezzoUltimoAcquisto: 62, strategiaPricing: 'listino', markup: 30, giacenza: 32, impegnato: 8, ordinato: 0 },
+  { id: 10, tipo: 'pneumatico', marca: 'Nokian', modello: 'Hakkapeliitta R3', misura: '215/65 R16', indiceCarico: 102, indiceVelocita: 'T', stagionalita: 'Invernale', ean: '6419440290561', prezzoListino: 175, prezzoUltimoAcquisto: 122, strategiaPricing: 'acquisto', markup: 32, giacenza: 0, impegnato: 0, ordinato: 8 },
+  { id: 11, tipo: 'pneumatico', marca: 'Continental', modello: 'AllSeasonContact', misura: '195/65 R15', indiceCarico: 91, indiceVelocita: 'H', stagionalita: '4 Stagioni', ean: '4019238787001', prezzoListino: 115, prezzoUltimoAcquisto: 80, strategiaPricing: 'listino', markup: 28, giacenza: 12, impegnato: 4, ordinato: 0 },
+  { id: 12, tipo: 'pneumatico', marca: 'Michelin', modello: 'CrossClimate 2', misura: '215/55 R17', indiceCarico: 94, indiceVelocita: 'V', stagionalita: '4 Stagioni', ean: '3528705099876', prezzoListino: 175, prezzoUltimoAcquisto: 118, strategiaPricing: 'acquisto', markup: 35, giacenza: 4, impegnato: 0, ordinato: 0 },
+];
+
+// Giorni della settimana visibile
+const DAYS = [
+  { idx: 0, nome: 'Lun', numero: 11, today: false, closed: false },
+  { idx: 1, nome: 'Mar', numero: 12, today: false, closed: false },
+  { idx: 2, nome: 'Mer', numero: 13, today: false, closed: false },
+  { idx: 3, nome: 'Gio', numero: 14, today: true, closed: false },
+  { idx: 4, nome: 'Ven', numero: 15, today: false, closed: false },
+  { idx: 5, nome: 'Sab', numero: 16, today: false, closed: true }
+];
+
+// Appuntamenti
+let appuntamenti = [
+  { id: 401, operatore: 'marco', day: 3, start: '08:00', durata: 30, veicoloId: 1, clienteId: 1, servizio: 'foratura', stato: 'chiuso', articoli: [] },
+  { id: 402, operatore: 'marco', day: 3, start: '09:00', durata: 60, veicoloId: 1, clienteId: 1, servizio: 'cambio_stagionale', stato: 'in-lavorazione', articoli: [{articoloId: 9, qty: 4}] },
+  { id: 403, operatore: 'marco', day: 3, start: '10:15', durata: 30, veicoloId: 3, clienteId: 3, servizio: 'foratura', stato: 'programmato', articoli: [] },
+  { id: 404, operatore: 'marco', day: 3, start: '14:00', durata: 45, veicoloId: 5, clienteId: 5, servizio: 'convergenza', stato: 'programmato', articoli: [] },
+  { id: 405, operatore: 'andrea', day: 3, start: '11:00', durata: 90, veicoloId: 4, clienteId: 4, servizio: 'cambio_4_nuove', stato: 'programmato', articoli: [{articoloId: 3, qty: 4}] },
+  { id: 406, operatore: 'andrea', day: 3, start: '09:00', durata: 60, veicoloId: 2, clienteId: 2, servizio: 'cambio_stagionale', stato: 'aperto', articoli: [{articoloId: 1, qty: 4}] },
+  { id: 407, operatore: 'paolo', day: 3, start: '09:00', durata: 120, veicoloId: 6, clienteId: 6, servizio: 'tagliando', stato: 'programmato', articoli: [] },
+  { id: 408, operatore: 'paolo', day: 3, start: '14:30', durata: 45, veicoloId: 8, clienteId: 8, servizio: 'diagnosi', stato: 'programmato', articoli: [] },
+  { id: 201, operatore: 'marco', day: 1, start: '08:30', durata: 90, veicoloId: 4, clienteId: 4, servizio: 'cambio_4_nuove', stato: 'chiuso', articoli: [{articoloId: 3, qty: 4}] },
+  { id: 301, operatore: 'marco', day: 2, start: '09:00', durata: 60, veicoloId: 1, clienteId: 1, servizio: 'cambio_stagionale', stato: 'chiuso', articoli: [{articoloId: 9, qty: 4}] },
+  { id: 501, operatore: 'marco', day: 4, start: '09:00', durata: 90, veicoloId: 7, clienteId: 7, servizio: 'cambio_4_nuove', stato: 'programmato', articoli: [{articoloId: 7, qty: 4}] },
+  { id: 502, operatore: 'luca', day: 4, start: '10:00', durata: 60, veicoloId: 2, clienteId: 2, servizio: 'cambio_stagionale', stato: 'programmato', articoli: [{articoloId: 1, qty: 4}] },
+];
+
+// Agenda state
+const SLOT_MIN = 15;
+const SLOT_HEIGHT = 28;
+const START_HOUR = 7, START_MIN = 30, END_HOUR = 18, END_MIN = 0;
+let visibleOperators = new Set(operatori.map(o => o.id));
+
+// ==================================================
+// ROUTER
+// ==================================================
+let currentRoute = 'dashboard';
+let detailContext = null;
+
+function navigate(route, ctx = null) {
+  currentRoute = route;
+  detailContext = ctx;
+  document.querySelectorAll('.nav-item').forEach(n => {
+    n.classList.toggle('active', n.dataset.route === route);
+  });
+  render();
+  window.scrollTo(0, 0);
+}
+
+function render() {
+  const main = document.getElementById('app-main');
+  switch (currentRoute) {
+    case 'dashboard': main.innerHTML = renderDashboard(); break;
+    case 'agenda': main.innerHTML = renderAgenda(); afterAgendaRender(); break;
+    case 'clienti': main.innerHTML = renderClienti(); break;
+    case 'cliente-detail': main.innerHTML = renderClienteDetail(); break;
+    case 'veicoli': main.innerHTML = renderVeicoli(); break;
+    case 'veicolo-detail': main.innerHTML = renderVeicoloDetail(); break;
+    case 'articoli': main.innerHTML = renderArticoli(); break;
+    case 'articolo-detail': main.innerHTML = renderArticoloDetail(); break;
+    case 'magazzino': main.innerHTML = renderMagazzino(); break;
+    case 'setup': main.innerHTML = renderSetup(); break;
+  }
+  attachListeners();
+}
+
+// ==================================================
+// UTILS
+// ==================================================
+function showToast(msg, type = '') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + type;
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+function timeToMin(t) { const [h, m] = t.split(':').map(Number); return h * 60 + m; }
+function minToTime(min) { const h = Math.floor(min / 60); const m = min % 60; return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`; }
+function getCliente(id) { return clienti.find(c => c.id === id); }
+function getVeicolo(id) { return veicoli.find(v => v.id === id); }
+function getArticolo(id) { return articoli.find(a => a.id === id); }
+function getServizio(id) { return servizi.find(s => s.id === id); }
+function getOperatore(id) { return operatori.find(o => o.id === id); }
+function clienteDisplay(c) { return c ? (c.tipo === 'societa' ? c.ragione : c.tipo === 'corrispettivo' ? 'Clienti Corrispettivi' : c.cognome + ' ' + c.nome) : '—'; }
+function veicoliDelCliente(clienteId) { return veicoli.filter(v => v.proprietarioId === clienteId || v.committenteId === clienteId || v.utilizzatoreId === clienteId); }
+function appuntamentiDelCliente(clienteId) { return appuntamenti.filter(a => a.clienteId === clienteId); }
+function appuntamentiDelVeicolo(veicoloId) { return appuntamenti.filter(a => a.veicoloId === veicoloId); }
+function disponibile(art) { return art.giacenza - art.impegnato; }
+
+// ==================================================
+// PAGE: DASHBOARD
+// ==================================================
+function renderDashboard() {
+  const oggiApp = appuntamenti.filter(a => a.day === 3);
+  const inLav = oggiApp.filter(a => a.stato === 'in-lavorazione').length;
+  const programmati = oggiApp.filter(a => a.stato === 'programmato' || a.stato === 'aperto').length;
+  const articoliEsauriti = articoli.filter(a => disponibile(a) <= 0).length;
+
+  return `
+    <div class="page-header">
+      <div>
+        <h1>Buongiorno, Tullio</h1>
+        <p>Giovedì 14 maggio 2026 · ${oggiApp.length} appuntamenti programmati</p>
+      </div>
+      <div class="actions-group">
+        <button class="btn-ghost">📄 Stampa giornata</button>
+        <button class="btn-primary" data-action="goto-agenda">Apri Agenda</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Appuntamenti oggi</div>
+        <div class="kpi-value">${oggiApp.length}</div>
+        <div class="kpi-delta positive">▲ 3 vs ieri</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">In lavorazione</div>
+        <div class="kpi-value">${inLav}</div>
+        <div class="kpi-delta neutral">3 operatori attivi</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Programmati</div>
+        <div class="kpi-value">${programmati}</div>
+        <div class="kpi-delta neutral">prossime ore</div>
+      </div>
+      <div class="kpi-card warning">
+        <div class="kpi-label">Articoli da riordinare</div>
+        <div class="kpi-value">${articoliEsauriti}</div>
+        <div class="kpi-delta warning-text">disponibilità 0</div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px;">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Prossimi appuntamenti</h2>
+          <a class="detail-back" data-action="goto-agenda">Vai all'agenda →</a>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          ${oggiApp.filter(a => a.stato !== 'chiuso').sort((a,b) => timeToMin(a.start) - timeToMin(b.start)).slice(0, 6).map(a => {
+            const v = getVeicolo(a.veicoloId);
+            const c = getCliente(a.clienteId);
+            const s = getServizio(a.servizio);
+            const op = getOperatore(a.operatore);
+            const stateChip = a.stato === 'in-lavorazione' ? '<span class="chip chip-green">IN LAVORAZIONE</span>' : a.stato === 'aperto' ? '<span class="chip chip-yellow">APERTO</span>' : '<span class="chip chip-gray">PROGRAMMATO</span>';
+            return `<div style="display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 6px; border-left: 3px solid ${op.color}; background: ${a.stato === 'in-lavorazione' ? '#fafaf9' : 'transparent'};">
+              <div style="font-size: 13px; font-weight: 700; min-width: 50px;">${a.start}</div>
+              <div style="flex: 1;">
+                <div style="font-size: 13px; font-weight: 600;">${v.targa} · ${v.marca} ${v.modello}</div>
+                <div style="font-size: 12px; color: #78716c;">${clienteDisplay(c)} · ${s.nome} · ${op.nome}</div>
+              </div>
+              ${stateChip}
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div class="panel">
+          <div class="panel-header"><h2>⚡ Note operative</h2></div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="font-size: 13px; padding: 8px 10px; background: #fef3c7; border-radius: 6px;"><strong>Ritirare veicolo Esposito</strong> entro le 16:00</div>
+            <div style="font-size: 13px; padding: 8px 10px; background: #fafaf9; border-radius: 6px;">Ordinare 4× <strong>Michelin Alpin 6</strong> per lunedì</div>
+            <div style="font-size: 13px; padding: 8px 10px; background: #fafaf9; border-radius: 6px;">Richiamare Sig. Ferrari per accettazione preventivo</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h2>👷 Operatori oggi</h2></div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            ${operatori.map(op => {
+              const offToday = op.offDays.includes(3);
+              return `<div style="display: flex; align-items: center; gap: 10px; font-size: 13px;">
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: ${offToday ? '#dc2626' : '#16a34a'};"></div>
+                <span style="flex: 1; ${offToday ? 'color: #78716c; text-decoration: line-through;' : ''}">${op.nome}</span>
+                <span style="color: ${offToday ? '#dc2626' : '#78716c'}; font-size: 12px;">${offToday ? 'Riposo' : op.shiftStart + '–' + op.shiftEnd}</span>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ==================================================
+// PAGE: AGENDA
+// ==================================================
+function renderAgenda() {
+  return `
+    <div class="page-header">
+      <div>
+        <h1>Agenda</h1>
+        <p>Vista settimanale multi-operatore</p>
+      </div>
+      <div class="actions-group">
+        <button class="btn-ghost" id="btn-today">Oggi</button>
+        <button class="btn-icon" id="btn-prev">◀</button>
+        <button class="btn-icon" id="btn-next">▶</button>
+        <span class="week-display">11 — 16 maggio 2026</span>
+        <button class="btn-primary" id="btn-new-app">+ Nuovo appuntamento</button>
+      </div>
+    </div>
+
+    <div class="op-filter" id="op-filter"></div>
+
+    <div class="calendar-grid" id="calendar-grid"></div>
+
+    <div style="margin-top: 14px; font-size: 12px; color: #78716c; display: flex; gap: 14px; flex-wrap: wrap;">
+      <span><span style="display:inline-block; width:10px; height:10px; background:#3b82f6; border-radius:2px; vertical-align:middle;"></span> Programmato</span>
+      <span><span style="display:inline-block; width:10px; height:10px; background:#fbbf24; border-radius:2px; vertical-align:middle;"></span> Aperto</span>
+      <span><span style="display:inline-block; width:10px; height:10px; background:#16a34a; border-radius:2px; vertical-align:middle;"></span> In lavorazione</span>
+      <span><span style="display:inline-block; width:10px; height:10px; background:#a8a29e; border-radius:2px; vertical-align:middle;"></span> Chiuso</span>
+    </div>
+  `;
+}
+
+function afterAgendaRender() {
+  renderOperatorChips();
+  renderCalendar();
+  document.getElementById('btn-new-app').addEventListener('click', openNewApptModal);
+  document.getElementById('btn-today').addEventListener('click', () => showToast('Settimana corrente già visualizzata', ''));
+  document.getElementById('btn-prev').addEventListener('click', () => showToast('Navigazione settimane disabilitata nel prototipo', ''));
+  document.getElementById('btn-next').addEventListener('click', () => showToast('Navigazione settimane disabilitata nel prototipo', ''));
+}
+
+function renderOperatorChips() {
+  const container = document.getElementById('op-filter');
+  container.innerHTML = '<span style="font-size: 11px; font-weight: 700; color: #78716c; text-transform: uppercase; letter-spacing: 0.5px; margin-right: 4px;">Operatori visibili</span>';
+  operatori.forEach(op => {
+    const chip = document.createElement('div');
+    const active = visibleOperators.has(op.id);
+    chip.className = 'op-chip';
+    chip.style.background = active ? op.color + '20' : 'white';
+    chip.style.borderColor = active ? op.color : '#e7e5e4';
+    chip.style.color = active ? '#1c1917' : '#78716c';
+    chip.innerHTML = `<div class="op-dot" style="background: ${active ? op.color : '#f5f5f4'}; border-color: ${op.color};"></div><span>${op.nome}</span><span class="op-count">${appuntamenti.filter(a => a.operatore === op.id).length}</span>`;
+    chip.addEventListener('click', () => {
+      if (visibleOperators.has(op.id)) visibleOperators.delete(op.id);
+      else visibleOperators.add(op.id);
+      if (visibleOperators.size === 0) { visibleOperators.add(op.id); showToast('Almeno un operatore visibile', ''); }
+      renderOperatorChips(); renderCalendar();
+    });
+    container.appendChild(chip);
+  });
+}
+
+function renderCalendar() {
+  const grid = document.getElementById('calendar-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  const corner = document.createElement('div');
+  corner.className = 'cal-header'; corner.textContent = 'Ora';
+  grid.appendChild(corner);
+  DAYS.forEach(day => {
+    const cell = document.createElement('div');
+    cell.className = 'cal-header' + (day.today ? ' today' : '');
+    const count = appuntamenti.filter(a => a.day === day.idx).length;
+    const loadText = day.closed ? 'Chiuso' : (count + ' app.');
+    cell.innerHTML = `<div class="day-name">${day.nome}</div><div class="day-number">${day.numero}</div><div class="day-load">${loadText}</div>`;
+    grid.appendChild(cell);
+  });
+  const totalSlots = ((END_HOUR * 60 + END_MIN) - (START_HOUR * 60 + START_MIN)) / SLOT_MIN;
+  for (let i = 0; i < totalSlots; i++) {
+    const slotMin = START_HOUR * 60 + START_MIN + i * SLOT_MIN;
+    const timeStr = minToTime(slotMin);
+    const isHour = slotMin % 60 === 0;
+    const isHourEnd = (slotMin + SLOT_MIN) % 60 === 0;
+    const tc = document.createElement('div');
+    tc.className = 'time-cell' + (isHour ? ' hour' : '');
+    tc.textContent = isHour ? timeStr : '';
+    if (isHourEnd) tc.style.borderBottom = '1px solid #e7e5e4';
+    grid.appendChild(tc);
+    DAYS.forEach(day => {
+      const slot = document.createElement('div');
+      slot.className = 'slot' + (isHourEnd ? ' hour-end' : '');
+      slot.dataset.day = day.idx; slot.dataset.time = timeStr;
+      if (day.closed) slot.classList.add('closed-day');
+      slot.addEventListener('click', () => onSlotClick(day.idx, timeStr));
+      slot.addEventListener('dragover', onDragOver);
+      slot.addEventListener('dragleave', onDragLeave);
+      slot.addEventListener('drop', onDrop);
+      grid.appendChild(slot);
+    });
+  }
+  renderAppuntamentiCalendar();
+}
+
+function renderAppuntamentiCalendar() {
+  document.querySelectorAll('.appuntamento').forEach(el => el.remove());
+  DAYS.forEach(day => {
+    if (day.closed) return;
+    const dayOps = operatori.filter(op => visibleOperators.has(op.id) && !op.offDays.includes(day.idx));
+    if (dayOps.length === 0) return;
+    const subColIdx = {};
+    dayOps.forEach((op, i) => subColIdx[op.id] = i);
+    appuntamenti.filter(a => a.day === day.idx && visibleOperators.has(a.operatore)).forEach(app => {
+      const slotSpan = app.durata / SLOT_MIN;
+      const targetSlot = document.querySelector(`.slot[data-day="${app.day}"][data-time="${app.start}"]`);
+      if (!targetSlot) return;
+      const el = document.createElement('div');
+      el.className = 'appuntamento ' + app.stato;
+      el.draggable = (app.stato !== 'chiuso');
+      el.dataset.appId = app.id;
+      el.dataset.op = app.operatore;
+      const colIdx = subColIdx[app.operatore];
+      const w = 100 / dayOps.length;
+      el.style.height = (slotSpan * SLOT_HEIGHT - 2) + 'px';
+      el.style.top = '1px';
+      el.style.left = `calc(${w * colIdx}% + 1px)`;
+      el.style.width = `calc(${w}% - 2px)`;
+      const v = getVeicolo(app.veicoloId);
+      const s = getServizio(app.servizio);
+      const op = getOperatore(app.operatore);
+      el.innerHTML = `<div class="app-head"><span class="app-op-badge ${app.operatore}">${op.nome.charAt(0)}</span><span class="app-targa">${v ? v.targa : '?'}</span></div>${slotSpan >= 2 ? `<div class="app-servizio">${s.nome}</div>` : ''}`;
+      el.title = `${app.start}–${minToTime(timeToMin(app.start)+app.durata)} · ${op.nome} · ${v ? v.targa+' '+v.marca+' '+v.modello : ''} · ${clienteDisplay(getCliente(app.clienteId))} · ${s.nome}`;
+      el.addEventListener('click', (e) => { e.stopPropagation(); openApptDetail(app.id); });
+      el.addEventListener('dragstart', onDragStart);
+      el.addEventListener('dragend', onDragEnd);
+      targetSlot.appendChild(el);
+    });
+  });
+}
+
+function operatorIsAvailable(opId, dayIdx) {
+  const op = getOperatore(opId);
+  if (DAYS[dayIdx].closed) return false;
+  if (op.offDays.includes(dayIdx)) return false;
+  return true;
+}
+function isInShift(opId, dayIdx, timeStr) {
+  if (!operatorIsAvailable(opId, dayIdx)) return false;
+  const op = getOperatore(opId);
+  const m = timeToMin(timeStr);
+  return m >= timeToMin(op.shiftStart) && m < timeToMin(op.shiftEnd);
+}
+function operatorHasMansione(opId, mansione) { return getOperatore(opId).mansioni.includes(mansione); }
+function checkConflict(opId, dayIdx, startTime, durata, excludeId = null) {
+  const sm = timeToMin(startTime), em = sm + durata;
+  for (const a of appuntamenti) {
+    if (a.id === excludeId) continue;
+    if (a.operatore !== opId || a.day !== dayIdx) continue;
+    const as = timeToMin(a.start), ae = as + a.durata;
+    if (sm < ae && em > as) return a;
+  }
+  return null;
+}
+function findFirstEligibleOperator(serv, dayIdx, timeStr, excludeAppId = null) {
+  for (const op of operatori) {
+    if (!visibleOperators.has(op.id)) continue;
+    if (!operatorHasMansione(op.id, serv.mansione)) continue;
+    if (!isInShift(op.id, dayIdx, timeStr)) continue;
+    if (timeToMin(timeStr) + serv.durata > timeToMin(op.shiftEnd)) continue;
+    if (checkConflict(op.id, dayIdx, timeStr, serv.durata, excludeAppId)) continue;
+    return op;
+  }
+  return null;
+}
+
+let newApptServiceId = null, draggingApp = null;
+
+function onSlotClick(dayIdx, timeStr) {
+  if (newApptServiceId) { confirmNewAppointment(dayIdx, timeStr); return; }
+  if (DAYS[dayIdx].closed) { showToast('Officina chiusa', 'error'); return; }
+  openNewApptModal();
+}
+
+function openNewApptModal() {
+  const list = servizi.map(s => `<div class="config-item service-option" data-sid="${s.id}" style="cursor:pointer;">
+    <div class="config-item-main">
+      <div class="config-item-name">${s.nome}</div>
+      <div class="config-item-meta">Durata ${s.durata} min · ${MANSIONI[s.mansione]} · €${s.prezzo}</div>
+    </div>
+  </div>`).join('');
+  document.getElementById('modal-generic-content').innerHTML = `
+    <h2>Nuovo appuntamento</h2>
+    <div style="margin-bottom: 14px;">
+      <div class="form-label">Servizio richiesto</div>
+      <div class="config-list">${list}</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-ghost" data-close-modal>Annulla</button>
+    </div>
+  `;
+  document.getElementById('modal-generic').classList.add('active');
+  document.querySelectorAll('.service-option').forEach(o => {
+    o.addEventListener('click', () => selectService(o.dataset.sid));
+  });
+  document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', closeModal));
+}
+
+function selectService(sid) {
+  newApptServiceId = sid;
+  highlightAvailableSlots(sid);
+  closeModal();
+  showToast('Slot verdi disponibili — clicca per confermare', 'success');
+}
+
+function highlightAvailableSlots(sid) {
+  const s = getServizio(sid);
+  clearHighlights();
+  document.querySelectorAll('.slot:not(.closed-day)').forEach(slot => {
+    const d = parseInt(slot.dataset.day), t = slot.dataset.time;
+    if (findFirstEligibleOperator(s, d, t)) slot.classList.add('highlight-available');
+  });
+}
+function clearHighlights() { document.querySelectorAll('.highlight-available').forEach(s => s.classList.remove('highlight-available')); }
+
+function confirmNewAppointment(dayIdx, timeStr) {
+  const s = getServizio(newApptServiceId);
+  const op = findFirstEligibleOperator(s, dayIdx, timeStr);
+  if (!op) { showToast('Nessun operatore disponibile', 'error'); return; }
+  appuntamenti.push({
+    id: Date.now(), operatore: op.id, day: dayIdx, start: timeStr, durata: s.durata,
+    veicoloId: 1, clienteId: 99, servizio: s.id, stato: 'programmato', articoli: []
+  });
+  newApptServiceId = null; clearHighlights();
+  renderOperatorChips(); renderAppuntamentiCalendar();
+  showToast('Appuntamento creato con ' + op.nome + ' · ' + DAYS[dayIdx].nome + ' ' + timeStr, 'success');
+}
+
+function onDragStart(e) {
+  draggingApp = appuntamenti.find(a => a.id == e.currentTarget.dataset.appId);
+  e.currentTarget.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move';
+}
+function onDragEnd(e) { e.currentTarget.classList.remove('dragging'); document.querySelectorAll('.drag-target-valid, .drag-target-invalid').forEach(s => s.classList.remove('drag-target-valid', 'drag-target-invalid')); draggingApp = null; }
+function onDragOver(e) {
+  if (!draggingApp) return;
+  e.preventDefault();
+  const slot = e.currentTarget;
+  const d = parseInt(slot.dataset.day), t = slot.dataset.time;
+  const s = getServizio(draggingApp.servizio);
+  let valid = false;
+  if (!DAYS[d].closed) {
+    const curOp = getOperatore(draggingApp.operatore);
+    if (isInShift(curOp.id, d, t) && timeToMin(t) + draggingApp.durata <= timeToMin(curOp.shiftEnd) && !checkConflict(curOp.id, d, t, draggingApp.durata, draggingApp.id)) valid = true;
+    else for (const op of operatori) {
+      if (op.id === draggingApp.operatore) continue;
+      if (!visibleOperators.has(op.id)) continue;
+      if (!operatorHasMansione(op.id, s.mansione)) continue;
+      if (!isInShift(op.id, d, t)) continue;
+      if (timeToMin(t) + draggingApp.durata > timeToMin(op.shiftEnd)) continue;
+      if (checkConflict(op.id, d, t, draggingApp.durata, draggingApp.id)) continue;
+      valid = true; break;
+    }
+  }
+  document.querySelectorAll('.drag-target-valid, .drag-target-invalid').forEach(x => x.classList.remove('drag-target-valid', 'drag-target-invalid'));
+  slot.classList.add(valid ? 'drag-target-valid' : 'drag-target-invalid');
+}
+function onDragLeave(e) { e.currentTarget.classList.remove('drag-target-valid', 'drag-target-invalid'); }
+function onDrop(e) {
+  e.preventDefault();
+  if (!draggingApp) return;
+  const slot = e.currentTarget;
+  const d = parseInt(slot.dataset.day), t = slot.dataset.time;
+  if (DAYS[d].closed) { showToast('Officina chiusa', 'error'); return; }
+  const s = getServizio(draggingApp.servizio);
+  let targetId = null, opChanged = false;
+  const curOp = getOperatore(draggingApp.operatore);
+  if (isInShift(curOp.id, d, t) && timeToMin(t) + draggingApp.durata <= timeToMin(curOp.shiftEnd) && !checkConflict(curOp.id, d, t, draggingApp.durata, draggingApp.id)) {
+    targetId = curOp.id;
+  } else {
+    for (const op of operatori) {
+      if (op.id === draggingApp.operatore) continue;
+      if (!visibleOperators.has(op.id)) continue;
+      if (!operatorHasMansione(op.id, s.mansione)) continue;
+      if (!isInShift(op.id, d, t)) continue;
+      if (timeToMin(t) + draggingApp.durata > timeToMin(op.shiftEnd)) continue;
+      if (checkConflict(op.id, d, t, draggingApp.durata, draggingApp.id)) continue;
+      targetId = op.id; opChanged = true; break;
+    }
+  }
+  if (!targetId) { showToast('Nessun operatore disponibile in questo slot', 'error'); return; }
+  draggingApp.operatore = targetId; draggingApp.day = d; draggingApp.start = t;
+  renderOperatorChips(); renderAppuntamentiCalendar();
+  const op = getOperatore(targetId);
+  showToast((opChanged ? 'Riassegnato a ' + op.nome + ' · ' : 'Spostato · ') + DAYS[d].nome + ' ' + DAYS[d].numero + ' ' + t, 'success');
+}
+
+function openApptDetail(appId) {
+  const a = appuntamenti.find(x => x.id == appId);
+  if (!a) return;
+  const v = getVeicolo(a.veicoloId), c = getCliente(a.clienteId), s = getServizio(a.servizio), op = getOperatore(a.operatore);
+  document.getElementById('modal-generic-content').innerHTML = `
+    <h2>${v ? v.targa : '?'} · ${DAYS[a.day].nome} ${DAYS[a.day].numero} ${a.start}</h2>
+    <div class="field-row"><div class="field-label">Veicolo</div><div class="field-value">${v ? v.targa + ' · ' + v.marca + ' ' + v.modello : '—'}</div></div>
+    <div class="field-row"><div class="field-label">Cliente</div><div class="field-value">${clienteDisplay(c)}</div></div>
+    <div class="field-row"><div class="field-label">Servizio</div><div class="field-value">${s.nome} (${s.durata} min · €${s.prezzo})</div></div>
+    <div class="field-row"><div class="field-label">Operatore</div><div class="field-value">${op.nome} ${op.cognome} · ${a.start}–${minToTime(timeToMin(a.start)+a.durata)}</div></div>
+    <div class="field-row"><div class="field-label">Stato</div><div class="field-value">${a.stato.toUpperCase().replace('-',' ')}</div></div>
+    ${a.articoli.length > 0 ? `<div class="field-row"><div class="field-label">Articoli</div><div class="field-value">${a.articoli.map(ar => { const art = getArticolo(ar.articoloId); return art ? `${ar.qty}× ${art.marca} ${art.modello} ${art.misura}` : '?'; }).join('<br>')}</div></div>` : ''}
+    <div class="modal-actions">
+      <button class="btn-ghost" data-close-modal>Chiudi</button>
+      ${v ? `<button class="btn-ghost" data-action="goto-veicolo" data-id="${v.id}">Apri veicolo</button>` : ''}
+      ${c ? `<button class="btn-ghost" data-action="goto-cliente" data-id="${c.id}">Apri cliente</button>` : ''}
+    </div>
+  `;
+  document.getElementById('modal-generic').classList.add('active');
+  document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', closeModal));
+  document.querySelectorAll('[data-action="goto-veicolo"]').forEach(b => b.addEventListener('click', () => { closeModal(); navigate('veicolo-detail', parseInt(b.dataset.id)); }));
+  document.querySelectorAll('[data-action="goto-cliente"]').forEach(b => b.addEventListener('click', () => { closeModal(); navigate('cliente-detail', parseInt(b.dataset.id)); }));
+}
+
+function closeModal() { document.getElementById('modal-generic').classList.remove('active'); }
+
+// ==================================================
+// PAGE: CLIENTI
+// ==================================================
+let clientiFilter = { search: '', tipo: 'all' };
+function renderClienti() {
+  const filtered = clienti.filter(c => {
+    if (clientiFilter.tipo !== 'all' && c.tipo !== clientiFilter.tipo) return false;
+    if (clientiFilter.search) {
+      const q = clientiFilter.search.toLowerCase();
+      return clienteDisplay(c).toLowerCase().includes(q) || (c.telefono && c.telefono.includes(q)) || (c.email && c.email.toLowerCase().includes(q));
+    }
+    return true;
+  });
+
+  return `
+    <div class="page-header">
+      <div><h1>Clienti</h1><p>${clienti.length} clienti totali</p></div>
+      <button class="btn-primary" data-toast="Creazione cliente in V1">+ Nuovo cliente</button>
+    </div>
+
+    <div class="filter-bar">
+      <input class="search-input" id="search-clienti" placeholder="Cerca per nome, telefono, email..." value="${clientiFilter.search}">
+      <div class="filter-chip ${clientiFilter.tipo === 'all' ? 'active' : ''}" data-tipo="all">Tutti</div>
+      <div class="filter-chip ${clientiFilter.tipo === 'persona' ? 'active' : ''}" data-tipo="persona">Persone</div>
+      <div class="filter-chip ${clientiFilter.tipo === 'societa' ? 'active' : ''}" data-tipo="societa">Società</div>
+    </div>
+
+    <div class="panel" style="padding: 0;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Nominativo</th>
+            <th>Telefono</th>
+            <th>Email</th>
+            <th>Indirizzo</th>
+            <th>Veicoli</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${filtered.map(c => {
+            const nVeicoli = veicoliDelCliente(c.id).length;
+            return `<tr data-cliente-id="${c.id}">
+              <td><strong>${clienteDisplay(c)}</strong>${c.tipo === 'societa' ? ' <span class="chip chip-blue">SOC</span>' : c.tipo === 'corrispettivo' ? ' <span class="chip chip-purple">CORR</span>' : ''}</td>
+              <td>${c.telefono || '<span class="row-meta">—</span>'}</td>
+              <td>${c.email || '<span class="row-meta">—</span>'}</td>
+              <td><span class="row-meta">${c.indirizzo || '—'}</span></td>
+              <td>${nVeicoli}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderClienteDetail() {
+  const c = getCliente(detailContext);
+  if (!c) return '<p>Cliente non trovato.</p>';
+  const veic = veicoliDelCliente(c.id);
+  const app = appuntamentiDelCliente(c.id).sort((a,b) => b.day - a.day || timeToMin(b.start) - timeToMin(a.start));
+
+  return `
+    <a class="detail-back" data-route="clienti">← Tutti i clienti</a>
+    <div class="page-header">
+      <div>
+        <h1>${clienteDisplay(c)}</h1>
+        <p>${c.tipo === 'societa' ? 'Società' : c.tipo === 'corrispettivo' ? 'Cliente corrispettivi' : 'Persona fisica'}</p>
+      </div>
+      <div class="actions-group">
+        <button class="btn-ghost" data-toast="Modifica in V1">✏️ Modifica</button>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <div class="panel" style="margin-bottom: 16px;">
+          <div class="panel-header"><h2>Dati anagrafici</h2></div>
+          ${c.tipo === 'persona' ? `
+            <div class="field-row"><div class="field-label">Nome</div><div class="field-value">${c.nome}</div></div>
+            <div class="field-row"><div class="field-label">Cognome</div><div class="field-value">${c.cognome}</div></div>
+            <div class="field-row"><div class="field-label">Codice Fiscale</div><div class="field-value">${c.cf || '<span class="muted">—</span>'}</div></div>
+          ` : c.tipo === 'societa' ? `
+            <div class="field-row"><div class="field-label">Ragione sociale</div><div class="field-value">${c.ragione}</div></div>
+            <div class="field-row"><div class="field-label">Partita IVA</div><div class="field-value">${c.piva || '<span class="muted">—</span>'}</div></div>
+          ` : ''}
+          <div class="field-row"><div class="field-label">Telefono</div><div class="field-value">${c.telefono || '<span class="muted">—</span>'}</div></div>
+          <div class="field-row"><div class="field-label">Email</div><div class="field-value">${c.email || '<span class="muted">—</span>'}</div></div>
+          <div class="field-row"><div class="field-label">Indirizzo</div><div class="field-value">${c.indirizzo || '<span class="muted">—</span>'}</div></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h2>Storico appuntamenti</h2><span class="row-meta">${app.length} totali</span></div>
+          ${app.length === 0 ? '<p style="color:#78716c;">Nessun appuntamento.</p>' : `
+            <table class="data-table">
+              <thead><tr><th>Giorno</th><th>Veicolo</th><th>Servizio</th><th>Operatore</th><th>Stato</th></tr></thead>
+              <tbody>
+                ${app.map(a => { const v = getVeicolo(a.veicoloId), s = getServizio(a.servizio), op = getOperatore(a.operatore); return `<tr>
+                  <td>${DAYS[a.day].nome} ${DAYS[a.day].numero}/05 ${a.start}</td>
+                  <td>${v ? v.targa : '?'}</td>
+                  <td>${s.nome}</td>
+                  <td>${op.nome}</td>
+                  <td><span class="chip ${a.stato === 'chiuso' ? 'chip-gray' : a.stato === 'in-lavorazione' ? 'chip-green' : 'chip-blue'}">${a.stato.toUpperCase().replace('-',' ')}</span></td>
+                </tr>`; }).join('')}
+              </tbody>
+            </table>
+          `}
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <div class="panel-header"><h2>Veicoli</h2><span class="row-meta">${veic.length} associati</span></div>
+          ${veic.length === 0 ? '<p style="color:#78716c;">Nessun veicolo associato.</p>' : `
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              ${veic.map(v => `<div class="config-item" data-veicolo-id="${v.id}" style="cursor: pointer;">
+                <div class="config-item-main">
+                  <div class="config-item-name">${v.targa}</div>
+                  <div class="config-item-meta">${v.marca} ${v.modello} (${v.anno})</div>
+                </div>
+                <span class="row-meta">${v.km.toLocaleString()} km</span>
+              </div>`).join('')}
+            </div>
+          `}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ==================================================
+// PAGE: VEICOLI
+// ==================================================
+let veicoliFilter = { search: '' };
+function renderVeicoli() {
+  const filtered = veicoli.filter(v => {
+    if (!veicoliFilter.search) return true;
+    const q = veicoliFilter.search.toLowerCase();
+    return v.targa.toLowerCase().includes(q) || v.marca.toLowerCase().includes(q) || v.modello.toLowerCase().includes(q);
+  });
+  return `
+    <div class="page-header">
+      <div><h1>Veicoli</h1><p>${veicoli.length} veicoli in archivio</p></div>
+      <button class="btn-primary" data-toast="Creazione veicolo in V1">+ Nuovo veicolo</button>
+    </div>
+
+    <div class="filter-bar">
+      <input class="search-input" id="search-veicoli" placeholder="Cerca per targa, marca, modello..." value="${veicoliFilter.search}">
+    </div>
+
+    <div class="panel" style="padding: 0;">
+      <table class="data-table">
+        <thead><tr><th>Targa</th><th>Marca · Modello</th><th>Anno</th><th>Alimentazione</th><th>KM</th><th>Proprietario</th></tr></thead>
+        <tbody>
+          ${filtered.map(v => { const prop = getCliente(v.proprietarioId); return `<tr data-veicolo-id="${v.id}">
+            <td><strong>${v.targa}</strong></td>
+            <td>${v.marca} ${v.modello}</td>
+            <td>${v.anno}</td>
+            <td>${v.alimentazione}</td>
+            <td>${v.km.toLocaleString()}</td>
+            <td>${clienteDisplay(prop)}</td>
+          </tr>`; }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderVeicoloDetail() {
+  const v = getVeicolo(detailContext);
+  if (!v) return '<p>Veicolo non trovato.</p>';
+  const prop = getCliente(v.proprietarioId), com = getCliente(v.committenteId), uti = getCliente(v.utilizzatoreId);
+  const app = appuntamentiDelVeicolo(v.id).sort((a,b) => b.day - a.day);
+
+  return `
+    <a class="detail-back" data-route="veicoli">← Tutti i veicoli</a>
+    <div class="page-header">
+      <div><h1>${v.targa}</h1><p>${v.marca} ${v.modello} · ${v.anno}</p></div>
+      <button class="btn-ghost" data-toast="Modifica in V1">✏️ Modifica</button>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <div class="panel" style="margin-bottom: 16px;">
+          <div class="panel-header"><h2>Dati tecnici</h2></div>
+          <div class="field-row"><div class="field-label">Targa</div><div class="field-value">${v.targa}</div></div>
+          <div class="field-row"><div class="field-label">Marca</div><div class="field-value">${v.marca}</div></div>
+          <div class="field-row"><div class="field-label">Modello</div><div class="field-value">${v.modello}</div></div>
+          <div class="field-row"><div class="field-label">Anno</div><div class="field-value">${v.anno}</div></div>
+          <div class="field-row"><div class="field-label">Alimentazione</div><div class="field-value">${v.alimentazione}</div></div>
+          <div class="field-row"><div class="field-label">Chilometraggio</div><div class="field-value">${v.km.toLocaleString()} km</div></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h2>Storico appuntamenti</h2><span class="row-meta">${app.length} totali</span></div>
+          ${app.length === 0 ? '<p style="color:#78716c;">Nessun appuntamento.</p>' : `
+            <table class="data-table">
+              <thead><tr><th>Giorno</th><th>Servizio</th><th>Operatore</th><th>Stato</th></tr></thead>
+              <tbody>
+                ${app.map(a => { const s = getServizio(a.servizio), op = getOperatore(a.operatore); return `<tr>
+                  <td>${DAYS[a.day].nome} ${DAYS[a.day].numero}/05 ${a.start}</td>
+                  <td>${s.nome}</td>
+                  <td>${op.nome}</td>
+                  <td><span class="chip ${a.stato === 'chiuso' ? 'chip-gray' : a.stato === 'in-lavorazione' ? 'chip-green' : 'chip-blue'}">${a.stato.toUpperCase().replace('-',' ')}</span></td>
+                </tr>`; }).join('')}
+              </tbody>
+            </table>
+          `}
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <div class="panel-header"><h2>Soggetti</h2></div>
+          <div class="field-row"><div class="field-label">Proprietario</div><div class="field-value"><a class="detail-back" data-cliente-id="${prop.id}" style="cursor:pointer;">${clienteDisplay(prop)}</a></div></div>
+          <div class="field-row"><div class="field-label">Committente</div><div class="field-value"><a class="detail-back" data-cliente-id="${com.id}" style="cursor:pointer;">${clienteDisplay(com)}</a></div></div>
+          <div class="field-row"><div class="field-label">Utilizzatore</div><div class="field-value"><a class="detail-back" data-cliente-id="${uti.id}" style="cursor:pointer;">${clienteDisplay(uti)}</a></div></div>
+          <p style="font-size: 11px; color: #a8a29e; margin-top: 8px; line-height: 1.4;">I tre soggetti possono coincidere (default) o essere distinti: utile per leasing, noleggio, veicoli aziendali.</p>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ==================================================
+// PAGE: ARTICOLI
+// ==================================================
+let articoliFilter = { search: '', stagionalita: 'all' };
+function renderArticoli() {
+  const filtered = articoli.filter(a => {
+    if (articoliFilter.stagionalita !== 'all' && a.stagionalita !== articoliFilter.stagionalita) return false;
+    if (articoliFilter.search) {
+      const q = articoliFilter.search.toLowerCase();
+      return a.marca.toLowerCase().includes(q) || a.modello.toLowerCase().includes(q) || a.misura.toLowerCase().includes(q) || a.ean.includes(q);
+    }
+    return true;
+  });
+  return `
+    <div class="page-header">
+      <div><h1>Articoli — Pneumatici</h1><p>${articoli.length} articoli in catalogo</p></div>
+      <button class="btn-primary" data-toast="Creazione articolo in V1">+ Nuovo pneumatico</button>
+    </div>
+
+    <div class="filter-bar">
+      <input class="search-input" id="search-articoli" placeholder="Cerca marca, modello, misura, EAN..." value="${articoliFilter.search}">
+      <div class="filter-chip ${articoliFilter.stagionalita === 'all' ? 'active' : ''}" data-stag="all">Tutte</div>
+      <div class="filter-chip ${articoliFilter.stagionalita === 'Estiva' ? 'active' : ''}" data-stag="Estiva">Estivi</div>
+      <div class="filter-chip ${articoliFilter.stagionalita === 'Invernale' ? 'active' : ''}" data-stag="Invernale">Invernali</div>
+      <div class="filter-chip ${articoliFilter.stagionalita === '4 Stagioni' ? 'active' : ''}" data-stag="4 Stagioni">4 Stagioni</div>
+    </div>
+
+    <div class="panel" style="padding: 0;">
+      <table class="data-table">
+        <thead><tr><th>Marca · Modello</th><th>Misura</th><th>Stagionalità</th><th>EAN</th><th style="text-align: right;">Prezzo vendita</th><th style="text-align: right;">Disponibile</th></tr></thead>
+        <tbody>
+          ${filtered.map(a => { const prezzoVendita = a.strategiaPricing === 'listino' ? a.prezzoListino : Math.round(a.prezzoUltimoAcquisto * (1 + a.markup/100)); const disp = disponibile(a); return `<tr data-articolo-id="${a.id}">
+            <td><strong>${a.marca}</strong> ${a.modello}</td>
+            <td>${a.misura} ${a.indiceCarico}${a.indiceVelocita}</td>
+            <td><span class="chip ${a.stagionalita === 'Estiva' ? 'chip-yellow' : a.stagionalita === 'Invernale' ? 'chip-blue' : 'chip-green'}">${a.stagionalita}</span></td>
+            <td><span class="row-meta" style="font-family: monospace; font-size: 11px;">${a.ean}</span></td>
+            <td style="text-align: right;"><strong>€${prezzoVendita}</strong><div class="row-meta" style="font-size: 11px;">${a.strategiaPricing === 'listino' ? 'da listino' : '+' + a.markup + '%'}</div></td>
+            <td style="text-align: right;"><span class="giacenza-main ${disp === 0 ? 'qty-zero' : disp < 4 ? 'qty-low' : ''}">${disp}</span><div class="giacenza-detail">gia ${a.giacenza} − imp ${a.impegnato}</div></td>
+          </tr>`; }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderArticoloDetail() {
+  const a = getArticolo(detailContext);
+  if (!a) return '<p>Articolo non trovato.</p>';
+  const prezzoVendita = a.strategiaPricing === 'listino' ? a.prezzoListino : Math.round(a.prezzoUltimoAcquisto * (1 + a.markup/100));
+  const margine = prezzoVendita - a.prezzoUltimoAcquisto;
+  const marginePerc = Math.round((margine / a.prezzoUltimoAcquisto) * 100);
+
+  return `
+    <a class="detail-back" data-route="articoli">← Tutti gli articoli</a>
+    <div class="page-header">
+      <div><h1>${a.marca} ${a.modello}</h1><p>${a.misura} ${a.indiceCarico}${a.indiceVelocita} · ${a.stagionalita}</p></div>
+      <button class="btn-ghost" data-toast="Modifica in V1">✏️ Modifica</button>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <div class="panel" style="margin-bottom: 16px;">
+          <div class="panel-header"><h2>Dati tecnici</h2></div>
+          <div class="field-row"><div class="field-label">Marca</div><div class="field-value">${a.marca}</div></div>
+          <div class="field-row"><div class="field-label">Modello</div><div class="field-value">${a.modello}</div></div>
+          <div class="field-row"><div class="field-label">Misura</div><div class="field-value">${a.misura}</div></div>
+          <div class="field-row"><div class="field-label">Indici</div><div class="field-value">Carico ${a.indiceCarico} · Velocità ${a.indiceVelocita}</div></div>
+          <div class="field-row"><div class="field-label">Stagionalità</div><div class="field-value">${a.stagionalita}</div></div>
+          <div class="field-row"><div class="field-label">EAN</div><div class="field-value" style="font-family: monospace;">${a.ean}</div></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h2>Strategia pricing</h2><span class="chip ${a.strategiaPricing === 'listino' ? 'chip-blue' : 'chip-green'}">${a.strategiaPricing === 'listino' ? 'DA LISTINO' : 'DA ACQUISTO'}</span></div>
+          <p style="color: #78716c; font-size: 13px; margin-bottom: 14px;">
+            ${a.strategiaPricing === 'listino' ? 'Il prezzo di vendita è il listino fornitore. Markup applicato solo se configurato.' : 'Il prezzo di vendita parte dall\'ultimo acquisto effettivo, con markup configurato.'}
+          </p>
+          <div class="field-row"><div class="field-label">Prezzo listino fornitore</div><div class="field-value">€${a.prezzoListino}</div></div>
+          <div class="field-row"><div class="field-label">Ultimo acquisto</div><div class="field-value">€${a.prezzoUltimoAcquisto}</div></div>
+          ${a.strategiaPricing === 'acquisto' ? `<div class="field-row"><div class="field-label">Markup</div><div class="field-value">+${a.markup}%</div></div>` : ''}
+          <div class="field-row" style="border-top: 2px solid #fbbf24; margin-top: 8px; padding-top: 12px;"><div class="field-label">Prezzo vendita</div><div class="field-value" style="font-size: 20px; font-weight: 700;">€${prezzoVendita}</div></div>
+          <div class="field-row"><div class="field-label">Margine</div><div class="field-value">€${margine} (${marginePerc}%)</div></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <div class="panel-header"><h2>Magazzino</h2></div>
+          <div class="field-row"><div class="field-label">Giacenza fisica</div><div class="field-value" style="font-size: 18px; font-weight: 700;">${a.giacenza}</div></div>
+          <div class="field-row"><div class="field-label">Impegnato</div><div class="field-value">${a.impegnato}</div></div>
+          <div class="field-row" style="border-top: 1px solid #e7e5e4; margin-top: 6px; padding-top: 12px;">
+            <div class="field-label">Disponibile</div>
+            <div class="field-value" style="font-size: 18px; font-weight: 700; color: ${disponibile(a) === 0 ? '#dc2626' : disponibile(a) < 4 ? '#d97706' : '#16a34a'};">${disponibile(a)}</div>
+          </div>
+          <div class="field-row"><div class="field-label">In ordine</div><div class="field-value">${a.ordinato || 0}</div></div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ==================================================
+// PAGE: MAGAZZINO
+// ==================================================
+function renderMagazzino() {
+  const totGiacenza = articoli.reduce((s,a) => s + a.giacenza, 0);
+  const totImpegnato = articoli.reduce((s,a) => s + a.impegnato, 0);
+  const totDisponibile = totGiacenza - totImpegnato;
+  const totOrdinato = articoli.reduce((s,a) => s + (a.ordinato||0), 0);
+  const valoreGiacenza = articoli.reduce((s,a) => s + a.giacenza * a.prezzoUltimoAcquisto, 0);
+  const esauriti = articoli.filter(a => disponibile(a) <= 0);
+
+  return `
+    <div class="page-header">
+      <div><h1>Magazzino</h1><p>Situazione articoli con giacenza, impegnato, disponibile</p></div>
+      <button class="btn-ghost" data-toast="Movimenti in V1">📋 Movimenti</button>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Giacenza totale</div>
+        <div class="kpi-value">${totGiacenza}</div>
+        <div class="kpi-delta neutral">pneumatici fisici</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Impegnato</div>
+        <div class="kpi-value">${totImpegnato}</div>
+        <div class="kpi-delta neutral">prenotati su appuntamenti</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Disponibile</div>
+        <div class="kpi-value">${totDisponibile}</div>
+        <div class="kpi-delta positive">pronto al prelievo</div>
+      </div>
+      <div class="kpi-card warning">
+        <div class="kpi-label">Da riordinare</div>
+        <div class="kpi-value">${esauriti.length}</div>
+        <div class="kpi-delta warning-text">disp = 0</div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom: 16px;">
+      <div class="panel-header">
+        <h2>Valore stimato magazzino</h2>
+        <span style="font-size: 20px; font-weight: 700; color: #1c1917;">€${valoreGiacenza.toLocaleString('it-IT')}</span>
+      </div>
+      <p style="color: #78716c; font-size: 13px;">Calcolato a costo ultimo acquisto. In ordine: ${totOrdinato} pneumatici per circa €${(articoli.reduce((s,a) => s + (a.ordinato||0) * a.prezzoUltimoAcquisto, 0)).toLocaleString('it-IT')}.</p>
+    </div>
+
+    <div class="panel" style="padding: 0;">
+      <div style="padding: 14px 16px; border-bottom: 1px solid #e7e5e4;">
+        <strong>Articoli completi</strong>
+      </div>
+      <table class="data-table">
+        <thead><tr>
+          <th>Marca · Modello</th>
+          <th>Misura</th>
+          <th>Stagione</th>
+          <th style="text-align: right;">Giacenza</th>
+          <th style="text-align: right;">Impegnato</th>
+          <th style="text-align: right;">Disponibile</th>
+          <th style="text-align: right;">In ordine</th>
+        </tr></thead>
+        <tbody>
+          ${articoli.map(a => { const disp = disponibile(a); return `<tr data-articolo-id="${a.id}">
+            <td><strong>${a.marca}</strong> ${a.modello}</td>
+            <td>${a.misura}</td>
+            <td><span class="chip ${a.stagionalita === 'Estiva' ? 'chip-yellow' : a.stagionalita === 'Invernale' ? 'chip-blue' : 'chip-green'}">${a.stagionalita}</span></td>
+            <td style="text-align: right;">${a.giacenza}</td>
+            <td style="text-align: right;">${a.impegnato}</td>
+            <td style="text-align: right;"><strong class="${disp === 0 ? 'qty-zero' : disp < 4 ? 'qty-low' : ''}">${disp}</strong></td>
+            <td style="text-align: right;">${a.ordinato || '<span class="row-meta">—</span>'}</td>
+          </tr>`; }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+// ==================================================
+// PAGE: SETUP
+// ==================================================
+function renderSetup() {
+  return `
+    <div class="page-header">
+      <div><h1>Setup operativo</h1><p>Operatori, mansioni e servizi della tua officina</p></div>
+    </div>
+
+    <div class="config-section">
+      <h3>👷 Operatori</h3>
+      <div class="config-list">
+        ${operatori.map(op => `<div class="config-item">
+          <div class="config-item-main">
+            <div class="config-item-name"><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:${op.color}; margin-right:6px; vertical-align:middle;"></span>${op.nome} ${op.cognome}</div>
+            <div class="config-item-meta">Turno ${op.shiftStart}–${op.shiftEnd} · Mansioni: ${op.mansioni.map(m => MANSIONI[m]).join(', ')}${op.offDays.length > 0 ? ' · Riposo: ' + op.offDays.map(d => DAYS[d].nome).join(', ') : ''}</div>
+          </div>
+          <button class="btn-ghost" data-toast="Modifica operatori in V1">Modifica</button>
+        </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="config-section">
+      <h3>🔧 Mansioni</h3>
+      <p style="color: #78716c; font-size: 13px; margin-bottom: 12px;">Capacità tecniche degli operatori. Solo nome, niente prezzo o durata.</p>
+      <div class="config-list">
+        ${Object.entries(MANSIONI).map(([k, v]) => `<div class="config-item">
+          <div class="config-item-main">
+            <div class="config-item-name">${v}</div>
+            <div class="config-item-meta">Codice: ${k} · ${operatori.filter(op => op.mansioni.includes(k)).length} operatori abilitati</div>
+          </div>
+          <button class="btn-ghost" data-toast="Modifica mansioni in V1">Modifica</button>
+        </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="config-section">
+      <h3>📋 Servizi</h3>
+      <p style="color: #78716c; font-size: 13px; margin-bottom: 12px;">Cosa si vende al cliente. Ogni servizio richiede esattamente una mansione.</p>
+      <div class="config-list">
+        ${servizi.map(s => `<div class="config-item">
+          <div class="config-item-main">
+            <div class="config-item-name">${s.nome}</div>
+            <div class="config-item-meta">${s.durata} min · Richiede: ${MANSIONI[s.mansione]} · Prezzo €${s.prezzo}</div>
+          </div>
+          <button class="btn-ghost" data-toast="Modifica servizi in V1">Modifica</button>
+        </div>`).join('')}
+      </div>
+    </div>
+
+    <div style="padding: 14px 18px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; font-size: 13px; color: #1e40af; line-height: 1.5;">
+      💡 <strong>Nota.</strong> In questo prototipo i dati di setup sono in sola lettura. Nel sistema reale, da questa pagina si configurano operatori, mansioni e servizi — e il sistema riconfigura automaticamente agenda, validazioni di prenotazione e regole di assegnazione.
+    </div>
+  `;
+}
+
+// ==================================================
+// LISTENERS
+// ==================================================
+function attachListeners() {
+  // Toast generici
+  document.querySelectorAll('[data-toast]').forEach(b => {
+    b.addEventListener('click', () => showToast(b.dataset.toast, ''));
+  });
+
+  // Goto-agenda from dashboard
+  document.querySelectorAll('[data-action="goto-agenda"]').forEach(b => {
+    b.addEventListener('click', () => navigate('agenda'));
+  });
+
+  // Cliente rows
+  document.querySelectorAll('[data-cliente-id]').forEach(r => {
+    r.addEventListener('click', () => navigate('cliente-detail', parseInt(r.dataset.clienteId)));
+  });
+
+  // Veicolo rows
+  document.querySelectorAll('[data-veicolo-id]').forEach(r => {
+    r.addEventListener('click', () => navigate('veicolo-detail', parseInt(r.dataset.veicoloId)));
+  });
+
+  // Articolo rows
+  document.querySelectorAll('[data-articolo-id]').forEach(r => {
+    r.addEventListener('click', () => navigate('articolo-detail', parseInt(r.dataset.articoloId)));
+  });
+
+  // Back navigation
+  document.querySelectorAll('[data-route]').forEach(b => {
+    if (b.classList.contains('nav-item')) return; // gestito sotto
+    b.addEventListener('click', () => navigate(b.dataset.route));
+  });
+
+  // Search
+  const sc = document.getElementById('search-clienti');
+  if (sc) sc.addEventListener('input', (e) => { clientiFilter.search = e.target.value; render(); document.getElementById('search-clienti').focus(); });
+  const sv = document.getElementById('search-veicoli');
+  if (sv) sv.addEventListener('input', (e) => { veicoliFilter.search = e.target.value; render(); document.getElementById('search-veicoli').focus(); });
+  const sa = document.getElementById('search-articoli');
+  if (sa) sa.addEventListener('input', (e) => { articoliFilter.search = e.target.value; render(); document.getElementById('search-articoli').focus(); });
+
+  // Filter chips
+  document.querySelectorAll('[data-tipo]').forEach(c => c.addEventListener('click', () => { clientiFilter.tipo = c.dataset.tipo; render(); }));
+  document.querySelectorAll('[data-stag]').forEach(c => c.addEventListener('click', () => { articoliFilter.stagionalita = c.dataset.stag; render(); }));
+}
+
+// ==================================================
+// INIT
+// ==================================================
+document.querySelectorAll('.nav-item').forEach(n => {
+  n.addEventListener('click', () => navigate(n.dataset.route));
+});
+
+document.getElementById('modal-generic').addEventListener('click', (e) => {
+  if (e.target.id === 'modal-generic') closeModal();
+});
+
+navigate('dashboard');
+</script>
+</body>
+</html>
